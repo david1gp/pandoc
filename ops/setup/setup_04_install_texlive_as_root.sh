@@ -5,9 +5,9 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/config.sh"
 
-echo "Installing texlive and poppler-utils..."
+echo "Installing texlive, Poppler, OCRmyPDF, and Tesseract..."
 
-ssh root@${REMOTE_HOST} "apt-get update && apt-get install -y texlive poppler-utils"
+ssh "root@${REMOTE_HOST}" "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends texlive poppler-utils ocrmypdf tesseract-ocr tesseract-ocr-eng"
 
-echo "Texlive and poppler-utils installed successfully."
-ssh root@${REMOTE_HOST} "bash -lc 'pdftotext -v | head -n 1'"
+echo "Texlive, Poppler, OCRmyPDF, and Tesseract installed successfully."
+ssh "root@${REMOTE_HOST}" "command -v pdftotext && command -v ocrmypdf && command -v tesseract"

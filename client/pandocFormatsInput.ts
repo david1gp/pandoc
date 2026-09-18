@@ -8,6 +8,7 @@ const pandocFormatsInputTextSpecific = [
   "endnotexml",
   "mdoc",
   "pod",
+  "pptx",
   "ris",
   "t2t",
   "tikiwiki",

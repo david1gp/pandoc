@@ -14,7 +14,7 @@ rsync -avz --exclude='.git' --exclude='node_modules' --exclude='dist' \
 	${REMOTE_USER}@${REMOTE_HOST}:${REMOTE_DIR}/
 
 echo "Installing dependencies on remote..."
-ssh ${REMOTE_USER}@${REMOTE_HOST} "cd ${REMOTE_DIR} && bun install"
+ssh "${REMOTE_USER}@${REMOTE_HOST}" "cd '${REMOTE_DIR}' && bun install --frozen-lockfile"
 
 echo "Syncing scripts to remote..."
 rsync -avz \
