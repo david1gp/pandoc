@@ -91,3 +91,4 @@ astro
 /data
 /wrangler.jsonc
 /docs
+bun.lock
