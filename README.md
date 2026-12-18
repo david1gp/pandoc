@@ -47,11 +47,13 @@ Your App → Bun Server → Pandoc Engine → Converted Output → Your App
 
 1. Clone the repository
 2. Install dependencies:
+
    ```
    bun install
    ```
 
 3. Run the development server:
+
    ```
    bun run dev
    ```
@@ -87,9 +89,11 @@ curl -X PUT "http://localhost:3000/api/pandoc/from-file" \
 ## Supported Formats
 
 ### Input Formats
+
 docx, odt, rtf, epub, pdf, html, json, markdown, asciidoc, and more
 
 ### Output Formats
+
 markdown, html, pdf, docx, odt, latex, beamer, epub, asciidoc, and more
 
 See the [Pandoc manual](https://pandoc.org/MANUAL.html) for the full list of supported formats.
@@ -97,15 +101,17 @@ See the [Pandoc manual](https://pandoc.org/MANUAL.html) for the full list of sup
 ## Deployment
 
 1. **Install dependencies**:
+
    ```
    bun install
    ```
 
 2. **Ensure Pandoc and TeX Live are installed** on your server:
+
    ```
    pandoc --version
    ```
-   
+
    TeX Live is required for PDF output. Install via your package manager:
    - Ubuntu/Debian: `apt install texlive-latex-base`
    - Fedora/RHEL: `dnf install texlive-latex-base`
@@ -113,6 +119,7 @@ See the [Pandoc manual](https://pandoc.org/MANUAL.html) for the full list of sup
    - Arch: `pacman -S texlive-core`
 
 3. **Run in production**:
+
    ```
    bun run start
    ```
