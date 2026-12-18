@@ -8,12 +8,19 @@ import { addRoutesServer } from "./routes/addRoutesServer.js"
 export function createApp(): Hono<{ Bindings: Env }> {
   const app = new Hono<{ Bindings: Env }>()
 
+  const staticServe = serveStatic({ root: "./public" })
   app.use("/*", async (c, next) => {
-    const res = await serveStatic({ root: "./public" })(c, next)
-    if (res) {
-      // (3 days = 259200 seconds)
-      res.headers.set("Cache-Control", "public, max-age=259200, immutable")
-    }
+    // Hono's next() resolves to the Context, not undefined, and serveStatic only returns a
+    // Response when it served a file. Track whether routing continued instead of inspecting
+    // the return value, so API responses are never returned from this middleware.
+    let routed = false
+    const res = await staticServe(c, async () => {
+      routed = true
+      await next()
+    })
+    if (routed || !(res instanceof Response)) return
+    // (3 days = 259200 seconds)
+    res.headers.set("Cache-Control", "public, max-age=259200, immutable")
     return res
   })
 
